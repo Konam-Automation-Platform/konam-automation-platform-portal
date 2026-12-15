@@ -1,0 +1,17 @@
+{
+  "$comment": "Publication approval is separate from GitHub visibility and project lifecycle. Only status 'approved' entries are published. Keyed by GitHub's permanent repository id. Private repositories are never listed here.",
+  "repositories": [
+    { "id": 1492171343, "name": "konam-search", "status": "proposed" },
+    { "id": 1485490791, "name": "konam-directory", "status": "proposed" },
+    { "id": 1479040663, "name": "konam-rag-engine", "status": "proposed" },
+    { "id": 1472930408, "name": "workflow-gateway", "status": "proposed" },
+    { "id": 1471143500, "name": "automation-business-control-centre", "status": "proposed" },
+    { "id": 1462466369, "name": "universal-software-customizer", "status": "proposed" },
+    { "id": 1487003517, "name": "konamcad-foundation", "status": "proposed" },
+    { "id": 1487979401, "name": "konamcad", "status": "review", "note": "Upstream FreeCAD description; confirm fork status and branding before publication." },
+    { "id": 1446677984, "name": "CityHaus", "status": "excluded", "note": "Separate PNG project, out of portal scope." },
+    { "id": 1444841248, "name": "png-alert", "status": "excluded", "note": "Separate PNG project, out of portal scope." },
+    { "id": 1375454010, "name": "png-materials-marketplace", "status": "excluded", "note": "Separate PNG project, out of portal scope." },
+    { "id": 1456130225, "name": "png-public-services-assistant", "status": "excluded", "note": "Separate PNG project, out of portal scope." }
+  ]
+}

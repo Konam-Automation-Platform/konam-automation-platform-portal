@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Repository publication approvals",
+  "type": "object",
+  "required": ["repositories"],
+  "properties": {
+    "$comment": { "type": "string" },
+    "repositories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "integer", "minimum": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "status": { "enum": ["proposed", "approved", "review", "excluded"] },
+          "project": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "category": { "type": "string" },
+          "lifecycle": { "enum": ["planning", "in-development", "active", "maintenance", "archived"] },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

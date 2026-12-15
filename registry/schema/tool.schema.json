@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Developer Hub tool",
+  "type": "object",
+  "required": ["id", "name", "description", "toolType", "publication"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "name": { "type": "string", "minLength": 1 },
+    "description": { "type": "string", "minLength": 1 },
+    "toolType": { "enum": ["external", "integrated", "konam-built"] },
+    "category": { "type": "string" },
+    "provider": { "type": "string" },
+    "licence": { "type": "string" },
+    "accessRequirements": { "type": "string" },
+    "documentationUrl": { "type": "string", "format": "uri", "pattern": "^https://" },
+    "limitations": { "type": "string" },
+    "publication": { "enum": ["draft", "approved"] }
+  }
+}

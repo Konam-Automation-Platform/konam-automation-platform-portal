@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Artefact",
+  "type": "object",
+  "required": ["id", "name", "description", "category", "lifecycle", "publication"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "name": { "type": "string", "minLength": 1 },
+    "description": { "type": "string", "minLength": 1 },
+    "category": { "enum": ["application", "release", "library", "documentation", "automation", "template", "demonstration", "verification-report"] },
+    "lifecycle": { "enum": ["in-development", "completed", "verified", "released"] },
+    "publication": { "enum": ["draft", "approved"], "description": "Independent of lifecycle: passing CI never authorises release." },
+    "project": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "sourceRepository": { "type": "integer" },
+    "version": { "type": "string" },
+    "createdOn": { "type": "string", "format": "date" },
+    "releasedOn": { "type": "string", "format": "date" },
+    "licence": { "type": "string" },
+    "verificationStatus": { "enum": ["unverified", "verified"] },
+    "publicationUrl": { "type": "string", "format": "uri", "pattern": "^https://" },
+    "releaseNotesUrl": { "type": "string", "format": "uri", "pattern": "^https://" },
+    "checksums": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+    }
+  }
+}
