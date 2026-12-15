@@ -1,6 +1,6 @@
 {
   "name": "konam-automation-platform-portal",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Official public portal and developer hub for Konam Automation Platform",
@@ -8,6 +8,7 @@
   "scripts": {
     "validate": "node scripts/validate.mjs",
     "discover": "node scripts/discover.mjs",
+    "build": "node scripts/build.mjs",
     "test": "node --test tests/"
   },
   "devDependencies": {
