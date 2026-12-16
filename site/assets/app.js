@@ -14,17 +14,17 @@
   });
   var list = d.querySelector('[data-filter-list]');
   if (list) {
-    var q = d.getElementById('q'), lang = d.getElementById('lang'), arch = d.getElementById('archived'), count = d.getElementById('count');
+    var q = d.getElementById('q'), lang = d.getElementById('lang'), arch = d.getElementById('archived'), rel = d.getElementById('released'), count = d.getElementById('count');
     var apply = function () {
       var t = q.value.trim().toLowerCase(), n = 0;
       list.querySelectorAll('li').forEach(function (li) {
-        var ok = (!t || li.dataset.text.indexOf(t) > -1) && (!lang.value || li.dataset.lang === lang.value) && (arch.checked || li.dataset.archived !== 'true');
+        var ok = (!t || li.dataset.text.indexOf(t) > -1) && (!lang.value || li.dataset.lang === lang.value) && (arch.checked || li.dataset.archived !== 'true') && (!rel.checked || li.dataset.release === 'true');
         li.hidden = !ok;
         if (ok) n++;
       });
       count.textContent = n + ' shown';
     };
-    [q, lang, arch].forEach(function (e) { e.addEventListener('input', apply); });
+    [q, lang, arch, rel].forEach(function (e) { e.addEventListener('input', apply); });
     apply();
   }
   var sq = d.getElementById('site-q');

@@ -47,7 +47,7 @@ const pageHead = (title, intro) => `<section class="page-head"><div class="wrap"
 const content = (inner) => `<div class="wrap content">${inner}</div>`;
 
 const projectCard = (p) => `<li class="card"><h3><a href="${R(`/projects/${p.id}/`)}">${esc(p.name)}</a></h3><p>${esc(p.description)}</p><p class="meta">${tag(p.lifecycle)}${p.category ? tag(p.category) : ''}</p></li>`;
-const repoCard = (r) => `<li class="card" data-text="${esc(`${r.name} ${r.description ?? ''} ${r.language ?? ''}`.toLowerCase())}" data-lang="${esc(r.language ?? '')}" data-archived="${r.archived}"><h3><a href="${R(`/repositories/${encodeURIComponent(r.name)}/`)}">${esc(r.name)}</a></h3><p>${esc(r.description ?? 'No description provided.')}</p><p class="meta mono">${[r.language, r.license, r.archived ? 'archived' : null].filter(Boolean).map(esc).join(' · ')}</p></li>`;
+const repoCard = (r) => `<li class="card" data-text="${esc(`${r.name} ${r.description ?? ''} ${r.language ?? ''}`.toLowerCase())}" data-lang="${esc(r.language ?? '')}" data-archived="${r.archived}" data-release="${r.latestRelease ? 'true' : 'false'}"><h3><a href="${R(`/repositories/${encodeURIComponent(r.name)}/`)}">${esc(r.name)}</a></h3><p>${esc(r.description ?? 'No description provided.')}</p><p class="meta mono">${[r.language, r.license, r.archived ? 'archived' : null].filter(Boolean).map(esc).join(' · ')}</p></li>`;
 const toolCard = (t) => `<li class="card"><h3>${esc(t.name)}</h3><p>${esc(t.description)}</p><p class="meta">${tag(t.toolType)}${t.category ? tag(t.category) : ''}</p><p class="small">${[t.provider && `Provider: ${esc(t.provider)}`, t.licence && `Licence: ${esc(t.licence)}`, t.accessRequirements && `Access: ${esc(t.accessRequirements)}`, t.limitations && `Limitations: ${esc(t.limitations)}`].filter(Boolean).join(' · ')}</p><p>${link(t.documentationUrl, 'Documentation')}</p></li>`;
 const artefactCard = (a) => `<li class="card"><h3>${esc(a.name)}</h3><p>${esc(a.description)}</p><p class="meta">${tag(a.category)}${tag(a.lifecycle)}${a.version ? tag(`v${a.version}`) : ''}</p><p>${link(a.publicationUrl, 'Open')} ${link(a.releaseNotesUrl, 'Release notes')}</p></li>`;
 
@@ -88,7 +88,7 @@ for (const p of projects) {
 // ---- Repositories ----
 const langs = [...new Set(repos.map((r) => r.language).filter(Boolean))].sort();
 add('/repositories/', 'Repositories', 'Public repositories approved for publication.', pageHead('Repositories', 'Public repositories in the Konam-Automation-Platform organisation that have been approved for publication.') + content(
-  `<form class="filters" onsubmit="return false"><label>Search <input id="q" type="search"></label><label>Language <select id="lang"><option value="">All</option>${langs.map((l) => `<option>${esc(l)}</option>`).join('')}</select></label><label class="check"><input id="archived" type="checkbox"> Include archived</label><span id="count" class="small" aria-live="polite"></span></form>` +
+  `<form class="filters" onsubmit="return false"><label>Search <input id="q" type="search"></label><label>Language <select id="lang"><option value="">All</option>${langs.map((l) => `<option>${esc(l)}</option>`).join('')}</select></label><label class="check"><input id="archived" type="checkbox"> Include archived</label><label class="check"><input id="released" type="checkbox"> Has a release</label><span id="count" class="small" aria-live="polite"></span></form>` +
   (repos.length ? `<ul class="grid" data-filter-list>${repos.map(repoCard).join('')}</ul>` : empty('No repositories have been approved for publication yet.')) +
   (repoData.syncedAt ? `<p class="small">Last synced: ${esc(repoData.syncedAt)}</p>` : '')
 ));
@@ -101,8 +101,8 @@ for (const r of repos) {
     ['Default branch', `<span class="mono">${esc(r.defaultBranch)}</span>`],
     ['Lifecycle', esc(r.lifecycle ?? 'Not set')],
     ['Status', r.archived ? 'Archived' : 'Active'],
-    ['Latest release', 'Not yet synced'],
-    ['CI status', 'Not yet synced'],
+    ['Latest release', r.latestRelease ? `${link(r.latestRelease.url, r.latestRelease.tag)}${r.latestRelease.publishedAt ? ` (${esc(r.latestRelease.publishedAt.slice(0, 10))})` : ''}` : 'No release published'],
+    ['CI status', r.ci ? `${link(r.ci.url, r.ci.conclusion ?? 'unknown')} (${esc((r.ci.updatedAt ?? '').slice(0, 10))})` : 'No CI runs found'],
     ['Last push', esc(r.pushedAt ?? 'Unknown')]
   ];
   const body = pageHead(r.name, r.description ?? 'No description provided.') + content(
