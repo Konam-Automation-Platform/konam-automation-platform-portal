@@ -28,3 +28,8 @@ GITHUB_TOKEN=... npm run discover
 ## Privacy
 
 Private repositories are never listed, named or referenced here. Only fields on the public allow-list in `lib/filter.mjs` are written to generated files.
+
+## Governance
+
+- [Project Governance](docs/governance/PROJECT_GOVERNANCE.md)
+- [Inherited KONAM and KAP Policies](docs/governance/INHERITED_POLICIES.md)
